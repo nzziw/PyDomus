@@ -2,6 +2,7 @@ import json
 
 import paho.mqtt.client as mqtt
 from dashboard.models import Device, SensorAlert, SensorReading, ServiceStatus
+from dashboard.services import notify_dashboard
 from dashboard.tasks import notify
 from django.conf import settings
 from django.core.management.base import BaseCommand
@@ -104,7 +105,7 @@ def on_message(client, userdata, msg):
     except (UnicodeDecodeError, json.JSONDecodeError):
         print(f"Message illisible ignoré : {msg.topic}")
         return
-  
+
     # Identify the device type
     if "temperature" in data or "humidity" in data:
         device_type = Device.DeviceType.SENSOR
@@ -122,8 +123,7 @@ def on_message(client, userdata, msg):
     if created:
         print(f"Nouvel appareil créé : {device}")
 
-        #end 
-
+        # end
 
     reading = (
         SensorReading.objects.create(  # Create a new sensor reading for the device
@@ -136,6 +136,12 @@ def on_message(client, userdata, msg):
     print(f"Nouvelle lecture enregistrée pour {device}: {data}")
     # Check if any alerts are triggered by this new reading
     check_alerts(reading)
+
+    # Push the updated cards to every open dashboard (WebSocket, via Redis)
+    try:
+        notify_dashboard()
+    except Exception as error:
+        print(f"Mise à jour du dashboard impossible : {error}")
 
 
 class Command(BaseCommand):
