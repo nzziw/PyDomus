@@ -60,6 +60,7 @@ OTP_TOTP_ISSUER = "PyDomus"
 # Application definition
 
 INSTALLED_APPS = [
+    "daphne",  # ASGI server for Django Channels
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -68,7 +69,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django_otp",
     "django_otp.plugins.otp_totp",  # TOTPDevice
-    "django_otp.plugins.otp_static",  # codes de secours
+    "django_otp.plugins.otp_static",  # fallback static tokens
     "account",
     "dashboard",
 ]
@@ -102,7 +103,18 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "pydomus.wsgi.application"
+# Entry point of the ASGI application (the file pydomus/asgi.py)
+ASGI_APPLICATION = "pydomus.asgi.application"
 
+# The "mailbox" shared by every process: Redis
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {
+            "hosts": [("redis", 6379)]
+        },  # redis corresponds to the service name in docker-compose.yml
+    },
+}
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
