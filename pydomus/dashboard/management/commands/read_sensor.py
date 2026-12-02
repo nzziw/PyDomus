@@ -139,8 +139,7 @@ def on_message(client, userdata, msg):
         # Check if any alerts are triggered by this new reading
         check_alerts(reading)
 
-    else:
-    if device_type == Device.DeviceType.SWITCH: #for the switch creation
+    elif device_type == Device.DeviceType.SWITCH: #for the switch creation
 
         SwitchReading.objects.create(
             device=device,
