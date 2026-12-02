@@ -123,19 +123,31 @@ def on_message(client, userdata, msg):
         print(f"Nouvel appareil créé : {device}")
 
         #end 
+#add fonction: separate sensor reading and switch reading depending on what data are collected 
+    if device_type == Device.DeviceType.SENSOR: #for the radong creation
 
-
-    reading = (
-        SensorReading.objects.create(  # Create a new sensor reading for the device
+        reading = SensorReading.objects.create(
             device=device,
             temperature=data.get("temperature"),
             humidity=data.get("humidity"),
             battery=data.get("battery"),
         )
-    )
-    print(f"Nouvelle lecture enregistrée pour {device}: {data}")
-    # Check if any alerts are triggered by this new reading
-    check_alerts(reading)
+
+
+        # Check if any alerts are triggered by this new reading
+        check_alerts(reading)
+
+    else:
+    if device_type == Device.DeviceType.SWITCH: #for the switch creation
+
+        SwitchReading.objects.create(
+            device=device,
+            state=data.get("state"),
+            power=data.get("power"),
+            voltage=data.get("voltage"),
+        )
+
+
 
 
 class Command(BaseCommand):
