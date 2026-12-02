@@ -1,7 +1,7 @@
 import json
 
 import paho.mqtt.client as mqtt
-from dashboard.models import Device, SensorAlert, SensorReading, ServiceStatus
+from dashboard.models import Device, SensorAlert, SensorReading, ServiceStatus, SwitchReading, 
 from dashboard.tasks import notify
 from django.conf import settings
 from django.core.management.base import BaseCommand
