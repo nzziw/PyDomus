@@ -52,6 +52,24 @@
         <div class="switch">
             <h2>{{ item.device.name }}</h2>
 
+
+
+        <div class="switch-controls">
+            <form>
+                <input type name="state" value="ON">
+
+            </form>
+
+            <form>
+                <input type name="state" value="OFF">
+                
+
+
+            </form>
+            
+            
+    
+
             {% if item.last_reading %}
                 <div class="gauges">
                     {% if item.last_reading.state is not None %}
