@@ -133,6 +133,8 @@ def on_message(client, userdata, msg):
             battery=data.get("battery"),
         )
 
+        print(f"Nouvelle lecture capteur enregistrée pour {device}: {data}")
+
 
         # Check if any alerts are triggered by this new reading
         check_alerts(reading)
@@ -146,6 +148,8 @@ def on_message(client, userdata, msg):
             power=data.get("power"),
             voltage=data.get("voltage"),
         )
+
+        print(f"Nouvel état de la prise enregistré pour {device}: {data}")
 
 
 
