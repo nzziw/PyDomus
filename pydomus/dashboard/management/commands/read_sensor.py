@@ -146,6 +146,7 @@ def on_message(client, userdata, msg):
             state=data.get("state"),
             power=data.get("power"),
             voltage=data.get("voltage"),
+            consumption=data.get("consumption"),
         )
 
         print(f"Nouvel état de la prise enregistré pour {device}: {data}")
