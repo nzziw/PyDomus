@@ -202,3 +202,8 @@ def chart_view(request):
             "metric": metric,
         },
     )
+
+#fonction that get plug by its id, check that the device is a switch and get the state (ON or OFF)
+def control_switch():
+
+
