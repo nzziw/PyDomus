@@ -211,5 +211,8 @@ def control_switch(device_id, request): #request get information from http reque
         id=device_id,
         device_type=Device.DeviceType.SWITCH
     ).first()
+    # If the switch does not exist, redirect to the dashboard
+     if device is None:
+        return redirect("dashboard:home")
 
 
