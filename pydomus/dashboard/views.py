@@ -217,18 +217,11 @@ def control_switch(request, device_id):
     if device is None:
         return redirect("dashboard:home")
 
-    # Opposite of the last known state (no reading yet: turn it on)
-    last_reading = device.switch_readings.first()
-    if last_reading and last_reading.state == "ON":
-        state = "OFF"
-    else:
-        state = "ON"
-
     # Send the command to Mosquitto
     try:
         mqtt_publish.single(
             topic=f"{device.topic}/set",
-            payload=json.dumps({"state": state}),
+            payload=json.dumps({"state": "TOGGLE"}),
             hostname=settings.BROKER_BROKER,
             port=settings.BROKER_PORT,
             auth={
@@ -236,7 +229,7 @@ def control_switch(request, device_id):
                 "password": settings.BROKER_PASSWORD,
             },
         )
-        print(f"Commande envoyée : {device.name} -> {state}")
+        print(f"Commande envoyée : {device.name} -> TOGGLE")
     except Exception as e:
         print(f"Erreur MQTT : {e}")
 
