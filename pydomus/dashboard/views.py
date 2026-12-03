@@ -204,6 +204,12 @@ def chart_view(request):
     )
 
 #fonction that get plug by its id, check that the device is a switch and get the state (ON or OFF)
-def control_switch(device_id):
+#fonction that get ON or OFF frm dashboard and prepare  the message for the plug 
+
+def control_switch(device_id, request): #request get information from http request 
+    device = Device.objects.filter( #filter on device id et type and first : if the sitch is found t the device,either return none and get back on the dashboard 
+        id=device_id,
+        device_type=Device.DeviceType.SWITCH
+    ).first()
 
 
