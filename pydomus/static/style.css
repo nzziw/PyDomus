@@ -589,3 +589,19 @@ button:hover {
     margin: 0;
     padding: 10px 18px;
 }
+
+.switch-controls form:first-child button {
+    background: var(--validated);
+}
+
+.switch-controls form:first-child button:hover {
+    background: #388e3c;
+}
+
+.switch-controls form:last-child button {
+    background: var(--danger);
+}
+
+.switch-controls form:last-child button:hover {
+    background: #b83232;
+}
