@@ -7,3 +7,4 @@ pydomus_backup.sql
 pydomus_db_backup.sql
 docker-compose-dev.yml
 plotly.min.js
+docker-compose.dev.yml
