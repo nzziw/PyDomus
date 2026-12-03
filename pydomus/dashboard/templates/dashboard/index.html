@@ -64,6 +64,8 @@
             <form method="POST" action="{% url 'dashboard:control_switch' item.device.id %}">
                 <input type="hidden" name="state" value="OFF">
                 <button type="submit" >OFF</button>
+        
+        </div>
                 
 
 
@@ -103,7 +105,7 @@
             {% else %}
                 <p class="normal">Aucune mesure reçue</p>
             {% endif %}
-        </div>
+        
         {% endif %}
         {% empty %}
             <p>Aucun appareil enregistré.</p>
