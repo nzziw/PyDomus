@@ -9,6 +9,7 @@ from django_otp.decorators import otp_required
 
 from .forms import SensorAlertForm
 from .models import Device, SensorReading
+from paho.mqtt import publish as mqtt_publish 
 
 # Constants authorized for the graph view
 PERIODS = {1: "1 heure", 24: "24 heures", 168: "7 jours", 720: "30 jours"}
@@ -226,7 +227,7 @@ def control_switch(request, device_id): #request get information from http reque
     try:
         mqtt_publish.single(
             topic=f"{device.topic}/set",
-           =json.dumps({"state": state}),
+            payload=json.dumps({"state": state}),
             hostname=settings.BROKER_BROKER,
             port=settings.BROKER_PORT,
             auth={
@@ -238,6 +239,8 @@ def control_switch(request, device_id): #request get information from http reque
 
 
     except Exception as e:
-    print(f"Erreur MQTT : {e}") #send error in logs     
+        print(f"Erreur MQTT : {e}") #send error in logs
+    
+    return redirect("dashboard:home")
 
       
