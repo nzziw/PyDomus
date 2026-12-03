@@ -1,6 +1,7 @@
 import json
 
 import paho.mqtt.client as mqtt
+from dashboard.models import Device, SensorAlert, SensorReading, ServiceStatus, SwitchReading
 from dashboard.models import Device, SensorAlert, SensorReading, ServiceStatus
 from dashboard.services import notify_dashboard
 from dashboard.tasks import notify
@@ -123,19 +124,36 @@ def on_message(client, userdata, msg):
     if created:
         print(f"Nouvel appareil créé : {device}")
 
-        # end
+        #end 
+#add fonction: separate sensor reading and switch reading depending on what data are collected 
+    if device_type == Device.DeviceType.SENSOR: #for the radong creation
 
-    reading = (
-        SensorReading.objects.create(  # Create a new sensor reading for the device
+        reading = SensorReading.objects.create(
             device=device,
             temperature=data.get("temperature"),
             humidity=data.get("humidity"),
             battery=data.get("battery"),
         )
-    )
-    print(f"Nouvelle lecture enregistrée pour {device}: {data}")
-    # Check if any alerts are triggered by this new reading
-    check_alerts(reading)
+
+        print(f"Nouvelle lecture capteur enregistrée pour {device}: {data}")
+
+
+        # Check if any alerts are triggered by this new reading
+        check_alerts(reading)
+
+    elif device_type == Device.DeviceType.SWITCH: #for the switch creation
+
+        SwitchReading.objects.create(
+            device=device,
+            state=data.get("state"),
+            power=data.get("power"),
+            voltage=data.get("voltage"),
+            consumption=data.get("consumption"),
+        )
+
+        print(f"Nouvel état de la prise enregistré pour {device}: {data}")
+
+
 
     # Push the updated cards to every open dashboard (WebSocket, via Redis)
     try:

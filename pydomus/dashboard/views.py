@@ -1,3 +1,4 @@
+import json
 from datetime import timedelta
 
 import plotly.graph_objects as go
@@ -6,6 +7,7 @@ from django.conf import settings
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django_otp.decorators import otp_required
+from paho.mqtt import publish as mqtt_publish
 
 from .forms import SensorAlertForm
 from .models import Device, SensorReading
@@ -30,10 +32,11 @@ CHART_FONT = (
 
 
 # Create your views here.
-# home_view get data of all type of devices
+# home_view get data of all type of devices sensor and swtich
 @otp_required
 def home_view(request):
     devices = []
+
     for device in Device.objects.all():
         if device.device_type == Device.DeviceType.SWITCH:
             last_reading = device.switch_readings.first()
@@ -45,7 +48,10 @@ def home_view(request):
     return render(
         request,
         "dashboard/index.html",
-        {"devices": get_devices(), "triggered_alerts": triggered_alerts},
+        {
+            "devices": devices,
+            "triggered_alerts": triggered_alerts,
+        },
     )
 
 
@@ -197,3 +203,35 @@ def chart_view(request):
             "metric": metric,
         },
     )
+
+
+@otp_required
+def control_switch(request, device_id):
+    if request.method != "POST":
+        return redirect("dashboard:home")
+
+    device = Device.objects.filter(
+        id=device_id,
+        device_type=Device.DeviceType.SWITCH,
+    ).first()
+    # If the switch does not exist, go back to the dashboard
+    if device is None:
+        return redirect("dashboard:home")
+
+    # Send the command to Mosquitto
+    try:
+        mqtt_publish.single(
+            topic=f"{device.topic}/set",
+            payload=json.dumps({"state": "TOGGLE"}),
+            hostname=settings.BROKER_BROKER,
+            port=settings.BROKER_PORT,
+            auth={
+                "username": settings.BROKER_USERNAME,
+                "password": settings.BROKER_PASSWORD,
+            },
+        )
+        print(f"Commande envoyée : {device.name} -> TOGGLE")
+    except Exception as e:
+        print(f"Erreur MQTT : {e}")
+
+    return redirect("dashboard:home")

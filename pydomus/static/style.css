@@ -179,7 +179,7 @@ a:hover {
     background: var(--surface);
 }
 
-/* ---------- Boutons ---------- */
+/* ---------- Buttons ---------- */
 button {
     padding: 12px 20px;
     font: inherit;
@@ -200,7 +200,7 @@ button:hover {
     margin-top: 6px;
 }
 
-/* ---------- Erreurs et messages ---------- */
+/* ---------- Errors---------- */
 .errorlist {
     margin: 6px 0 0;
     padding: 0;
@@ -542,4 +542,60 @@ button:hover {
 .chart-empty {
     padding: 40px 0;
     color: var(--text-muted);
+}
+
+
+/* ---------- Switches ---------- */
+/* The card itself reuses .sensor; only the power button is specific */
+.switch-form {
+    margin: 16px 0 8px;
+}
+
+.power-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    padding: 0;
+    color: var(--text-muted);
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    transition: color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.power-button svg {
+    width: 34px;
+    height: 34px;
+}
+
+.power-button:hover {
+    color: var(--text);
+    background: var(--bg);
+    border-color: var(--text-muted);
+}
+
+/* Plug ON: green icon and ring, soft glow */
+.power-button.on {
+    color: var(--validated);
+    border-color: var(--validated);
+    box-shadow: 0 0 18px rgba(76, 175, 80, 0.35);
+}
+
+.power-button.on:hover {
+    color: #66bb6a;
+    border-color: #66bb6a;
+    background: var(--bg);
+}
+
+.sensor .switch-state {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.sensor .switch-state.on {
+    color: var(--validated);
 }
