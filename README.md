@@ -18,7 +18,7 @@ Les grandeurs supervisées sont la **température**, le **taux d'humidité**, le
 
 | ID    | Fonction                                                                  |
 |-------|---------------------------------------------------------------------------|
-| BF-01 | Le système doit collecter les mesures de N capteurs (température, humidité, ouverture) |
+| BF-01 | Le système doit collecter les mesures de N capteurs (température, humidité, puissance, tension ... ) |
 | BF-02 | Le système doit afficher l'état courant et l'historique sur une interface graphique rafraîchie en temps réel |
 | BF-03 | Le système doit lever une alerte visuelle en cas de dépassement de seuil ou de silence d'un capteur |
 | BF-04 | Le système doit permettre d'envoyer des notifications via Telegram à l'utilisateur |
