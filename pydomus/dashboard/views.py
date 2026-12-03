@@ -220,3 +220,20 @@ def control_switch(request, device_id): #request get information from http reque
 #redirection on dashboard if teh state is not recognized
     if state not in ["ON", "OFF"]:
         return redirect("dashboard:home")
+
+#send command to mosquitto
+# Envoyer la commande à Mosquitto
+    try:
+        mqtt_publish.single(
+            topic=f"{device.topic}/set",
+           =json.dumps({"state": state}),
+            hostname=settings.BROKER_BROKER,
+            port=settings.BROKER_PORT,
+            auth={
+                "username": settings.BROKER_USERNAME,
+                "password": settings.BROKER_PASSWORD,
+            },
+        )
+        print(f"Commande envoyée : {device.name} -> {state}")
+
+      
