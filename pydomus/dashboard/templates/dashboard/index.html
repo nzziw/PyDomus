@@ -57,13 +57,13 @@
         <div class="switch-controls">
             <form method="POST" action="{% url 'dashboard:control_switch' item.device.id %}">
                 <input type=hidden  name="state" value="ON">
-                <button type="submit" >ON</button>
+                <button type="submit" class="button-on">ON</button>
 
             </form>
 
             <form method="POST" action="{% url 'dashboard:control_switch' item.device.id %}">
                 <input type="hidden" name="state" value="OFF">
-                <button type="submit" >OFF</button>
+                <button type="submit" class="button-off">OFF</button>
         
         
                 
