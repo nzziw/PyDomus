@@ -56,12 +56,14 @@
 
         <div class="switch-controls">
             <form method="POST" action="{% url 'dashboard:control_switch' item.device.id %}">
+                {% csrf_token %}
                 <input type=hidden  name="state" value="ON">
                 <button type="submit" class="button-on">ON</button>
 
             </form>
 
             <form method="POST" action="{% url 'dashboard:control_switch' item.device.id %}">
+                {% csrf_token %}
                 <input type="hidden" name="state" value="OFF">
                 <button type="submit" class="button-off">OFF</button>
         
