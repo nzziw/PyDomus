@@ -179,7 +179,7 @@ a:hover {
     background: var(--surface);
 }
 
-/* ---------- Boutons ---------- */
+/* ---------- Buttons ---------- */
 button {
     padding: 12px 20px;
     font: inherit;
@@ -200,7 +200,7 @@ button:hover {
     margin-top: 6px;
 }
 
-/* ---------- Erreurs et messages ---------- */
+/* ---------- Errors---------- */
 .errorlist {
     margin: 6px 0 0;
     padding: 0;
@@ -598,19 +598,18 @@ button:hover {
 }
 
 /* Bouton ON : vert */
-.switch-controls form:first-child button {
+.switch-controls .button-on {
     background-color: var(--validated);
 }
 
-.switch-controls form:first-child button:hover {
+.switch-controls .button-on:hover {
     background-color: #388e3c;
 }
 
-/* Bouton OFF : rouge */
-.switch-controls form:last-child button {
+.switch-controls .button-off {
     background-color: var(--danger);
 }
 
-.switch-controls form:last-child button:hover {
+.switch-controls .button-off:hover {
     background-color: #b83232;
 }
