@@ -236,4 +236,8 @@ def control_switch(request, device_id): #request get information from http reque
         )
         print(f"Commande envoyée : {device.name} -> {state}")
 
+
+    except Exception as e:
+    print(f"Erreur MQTT : {e}") #send error in logs     
+
       
