@@ -574,34 +574,43 @@ button:hover {
 
 .switch-controls {
     display: flex;
-    justify-content: center;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
     gap: 12px;
     margin: 16px 0;
 }
 
 .switch-controls form {
+    display: inline-block;
     margin: 0;
 }
 
 .switch-controls button {
-    width: auto;
-    min-width: 75px;
+    display: inline-block;
+    width: 85px;
+    min-width: 85px;
     margin: 0;
     padding: 10px 18px;
+    color: white;
+    border: none;
+    border-radius: 8px;
 }
 
+/* Bouton ON : vert */
 .switch-controls form:first-child button {
-    background: var(--validated);
+    background-color: var(--validated);
 }
 
 .switch-controls form:first-child button:hover {
-    background: #388e3c;
+    background-color: #388e3c;
 }
 
+/* Bouton OFF : rouge */
 .switch-controls form:last-child button {
-    background: var(--danger);
+    background-color: var(--danger);
 }
 
 .switch-controls form:last-child button:hover {
-    background: #b83232;
+    background-color: #b83232;
 }
