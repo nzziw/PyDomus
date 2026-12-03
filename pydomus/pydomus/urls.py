@@ -24,5 +24,4 @@ urlpatterns = [
     path("account/", include("account.urls")),
     path("", include("dashboard.urls")),
     path("health/", lambda request: HttpResponse("OK")),
-    path("switch/<int:device_id>/", views.control_switch, name="control_switch"), #addurl that the switch (toggle) on dashboard calls 
 ]
