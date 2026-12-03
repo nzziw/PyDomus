@@ -1,4 +1,10 @@
 {% extends 'dashboard/base_dashboard.html' %}
+{% load static %}
+{% block extra_js %}
+<script src="{% static 'js/htmx.min.js' %}"></script>
+<script src="{% static 'js/ws.js' %}"></script>
+{% endblock %}
+
 {% block content %}
     <div class="alerts-triggered-list">
         <h2>Vos alertes :</h2>

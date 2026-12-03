@@ -11,6 +11,7 @@ from paho.mqtt import publish as mqtt_publish
 
 from .forms import SensorAlertForm
 from .models import Device, SensorReading
+from .services import get_devices
 
 # Constants authorized for the graph view
 PERIODS = {1: "1 heure", 24: "24 heures", 168: "7 jours", 720: "30 jours"}
