@@ -219,4 +219,4 @@ def control_switch(request, device_id): #request get information from http reque
 
 #redirection on dashboard if teh state is not recognized
     if state not in ["ON", "OFF"]:
-    return redirect("dashboard:home")
+        return redirect("dashboard:home")
