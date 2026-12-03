@@ -570,3 +570,22 @@ button:hover {
 .switch .normal {
     color: var(--validated);
 }
+/* Commandes ON / OFF */
+
+.switch-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.switch-controls form {
+    margin: 0;
+}
+
+.switch-controls button {
+    width: auto;
+    min-width: 75px;
+    margin: 0;
+    padding: 10px 18px;
+}
