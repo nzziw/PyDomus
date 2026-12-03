@@ -16,3 +16,5 @@ sqlparse==0.6.0
 gunicorn==26.2.0
 urllib3==2.8.0
 plotly>=6,<7
+channels[daphne]>=4,<5
+channels-redis>=4,<5

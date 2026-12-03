@@ -9,6 +9,7 @@ from django_otp.decorators import otp_required
 
 from .forms import SensorAlertForm
 from .models import Device, SensorReading
+from .services import get_devices
 
 # Constants authorized for the graph view
 PERIODS = {1: "1 heure", 24: "24 heures", 168: "7 jours", 720: "30 jours"}
@@ -29,7 +30,7 @@ CHART_FONT = (
 
 
 # Create your views here.
-#home_view get data of all type of devices 
+# home_view get data of all type of devices
 @otp_required
 def home_view(request):
     devices = []
@@ -44,8 +45,7 @@ def home_view(request):
     return render(
         request,
         "dashboard/index.html",
-        {"devices": devices, "triggered_alerts": triggered_alerts},
-    
+        {"devices": get_devices(), "triggered_alerts": triggered_alerts},
     )
 
 

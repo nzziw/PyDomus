@@ -25,10 +25,9 @@ COPY pydomus/ .
 RUN mkdir -p static/js && \
     python -c "from plotly.offline import get_plotlyjs; open('static/js/plotly.min.js', 'w').write(get_plotlyjs())"
 
-
 # Document that the application listens on port 8000
 EXPOSE 8000
 
-# Command run when the container starts
-# Runs migrations, collects static files, then starts Gunicorn
+#Command run when the container starts
+# Runs migrations, collects static files, then starts Daphne (ASGI: HTTP + WebSockets)
 CMD ["/entrypoint.sh"]
