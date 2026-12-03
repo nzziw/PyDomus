@@ -55,15 +55,15 @@
 
 
         <div class="switch-controls">
-            <form= "/." method="POST">
-                <input type= "submit" name="state" value="ON">
-                <button type >ON</button>
+            <form= method="POST" action="{% url 'dashboard:control_switch' item.device.id %}">
+                <input type=  name="state" value="ON">
+                <button type="submit" >ON</button>
 
             </form>
 
-            <form= "/." method="POST">
-                <input type="submit" name="state" value="OFF">
-                <button type >ON</button>
+            <form= method="POST" >
+                <input type name="state" value="OFF">
+                <button type="submit" >ON</button>
                 
 
 
