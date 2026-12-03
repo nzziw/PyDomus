@@ -12,7 +12,7 @@ La plateforme permet à l'utilisateur de :
 - être **alerté** en cas d'anomalie (dépassement de seuil ou capteur silencieux) ;
 - **commander un actionneur** (prise électrique connectée) depuis l'interface.
 
-Les grandeurs supervisées sont la **température**, le **taux d'humidité** et l'**ouverture des portes**.
+Les grandeurs supervisées sont la **température**, le **taux d'humidité**, le **statut d'une prise connectée** etc.
 
 ## Fonctionnalités
 
@@ -36,7 +36,7 @@ Les grandeurs supervisées sont la **température**, le **taux d'humidité** et 
 * Envoi de notifications via un Bot Telegram pour avertir l'utilisateur si un seuil d'alerte est ateint.
 
 ## Matériel
-* 2 capteurs Zigbee (température / humidité, ouverture de porte)
+* 2 capteurs Zigbee (température / humidité)
 * 1 prise électrique Zigbee
 * 1 adaptateur (dongle) Zigbee compatible Zigbee2MQTT
 * 1 VM (avec containers Zigbee2MQTT and MQTT)
