@@ -49,67 +49,47 @@
             {% endif %}
         </div>
         {% else %}
-        <div class="switch">
+              <div class="sensor switch">
             <h2>{{ item.device.name }}</h2>
 
-
-
-        <div class="switch-controls">
-            <form method="POST" action="{% url 'dashboard:control_switch' item.device.id %}">
+            <form method="POST" action="{% url 'dashboard:control_switch' item.device.id %}" class="switch-form">
                 {% csrf_token %}
-                <input type=hidden  name="state" value="ON">
-                <button type="submit" class="button-on">ON</button>
-
+                {% if item.last_reading.state == "ON" %}
+                <button type="submit" class="power-button on" title="Éteindre" aria-label="Éteindre">
+                {% else %}
+                <button type="submit" class="power-button" title="Allumer" aria-label="Allumer">
+                {% endif %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M12 2v10"/>
+                        <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+                    </svg>
+                </button>
             </form>
 
-            <form method="POST" action="{% url 'dashboard:control_switch' item.device.id %}">
-                {% csrf_token %}
-                <input type="hidden" name="state" value="OFF">
-                <button type="submit" class="button-off">OFF</button>
-        
-        
-                
-
-
-            </form>
-            
-        </div>   
-    
+            {% if item.last_reading.state == "ON" %}
+                <p class="switch-state on">Allumée</p>
+            {% else %}
+                <p class="switch-state">Éteinte</p>
+            {% endif %}
 
             {% if item.last_reading %}
-                <div class="gauges">
-                    {% if item.last_reading.state is not None %}
-                    <div class="gauge-box">
-                        <strong>State : {{ item.last_reading.state }}</strong>
-                        <p>Interrupteur</p>
-                    </div>
-                    {% endif %}
-                    {% if item.last_reading.power is not None %}
-                    <div class="gauge-box">
-                        <strong>{{ item.last_reading.power|floatformat:0 }} W</strong>
-                        <p>Puissance</p>
-                    </div>
-                    {% endif %}
-                    {% if item.last_reading.voltage is not None %}
-                    <div class="gauge-box">
-                        <strong>{{ item.last_reading.voltage|floatformat:0 }} V</strong>
-                        <p>Tension</p>
-                    </div>
-                    {% endif %}
-                    {% if item.last_reading.consumption is not None %}
-                    <div class="gauge-box">
-                        <strong>{{ item.last_reading.consumption }}</strong>
-                        <p>Consommation</p>
-                    </div>
-                    {% endif %}
-                </div>
+                {% if item.last_reading.power is not None or item.last_reading.voltage is not None %}
+                <p>
+                    {% if item.last_reading.power is not None %}Puissance : {{ item.last_reading.power|floatformat:0 }} W{% endif %}
+                    {% if item.last_reading.power is not None and item.last_reading.voltage is not None %} · {% endif %}
+                    {% if item.last_reading.voltage is not None %}Tension : {{ item.last_reading.voltage|floatformat:0 }} V{% endif %}
+                </p>
+                {% endif %}
+                {% if item.last_reading.consumption is not None %}
+                    <p>Consommation : {{ item.last_reading.consumption }}</p>
+                {% endif %}
                 <p class="normal">Mis à jour le {{ item.last_reading.recorded_at|date:"d/m/Y H:i" }}</p>
             {% else %}
                 <p class="normal">Aucune mesure reçue</p>
             {% endif %}
-        
         </div>
         
+        </div>
         {% endif %}
         {% empty %}
             <p>Aucun appareil enregistré.</p>
