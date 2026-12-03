@@ -1,3 +1,4 @@
+import json
 from datetime import timedelta
 
 import plotly.graph_objects as go
@@ -6,10 +7,10 @@ from django.conf import settings
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django_otp.decorators import otp_required
+from paho.mqtt import publish as mqtt_publish
 
 from .forms import SensorAlertForm
 from .models import Device, SensorReading
-from paho.mqtt import publish as mqtt_publish 
 
 # Constants authorized for the graph view
 PERIODS = {1: "1 heure", 24: "24 heures", 168: "7 jours", 720: "30 jours"}
@@ -30,7 +31,7 @@ CHART_FONT = (
 
 
 # Create your views here.
-#home_view get data of all type of devices sensor and swtich
+# home_view get data of all type of devices sensor and swtich
 @otp_required
 def home_view(request):
     devices = []
@@ -51,8 +52,6 @@ def home_view(request):
             "triggered_alerts": triggered_alerts,
         },
     )
-
-
 
 
 @otp_required
@@ -204,26 +203,28 @@ def chart_view(request):
         },
     )
 
-#fonction that get plug by its id, check that the device is a switch and get the state (ON or OFF)
-#fonction that get ON or OFF frm dashboard and prepare  the message for the plug 
 
-def control_switch(request, device_id): #request get information from http request 
-    device = Device.objects.filter( #filter on device id et type and first : if the sitch is found t the device,either return none and get back on the dashboard 
+@otp_required
+def control_switch(request, device_id):
+    if request.method != "POST":
+        return redirect("dashboard:home")
+
+    device = Device.objects.filter(
         id=device_id,
-        device_type=Device.DeviceType.SWITCH
+        device_type=Device.DeviceType.SWITCH,
     ).first()
-    # If the switch does not exist, redirect to the dashboard
+    # If the switch does not exist, go back to the dashboard
     if device is None:
         return redirect("dashboard:home")
 
-    state = request.POST.get("state")
+    # Opposite of the last known state (no reading yet: turn it on)
+    last_reading = device.switch_readings.first()
+    if last_reading and last_reading.state == "ON":
+        state = "OFF"
+    else:
+        state = "ON"
 
-#redirection on dashboard if teh state is not recognized
-    if state not in ["ON", "OFF"]:
-        return redirect("dashboard:home")
-
-#send command to mosquitto
-# Envoyer la commande à Mosquitto
+    # Send the command to Mosquitto
     try:
         mqtt_publish.single(
             topic=f"{device.topic}/set",
@@ -236,11 +237,7 @@ def control_switch(request, device_id): #request get information from http reque
             },
         )
         print(f"Commande envoyée : {device.name} -> {state}")
-
-
     except Exception as e:
-        print(f"Erreur MQTT : {e}") #send error in logs
-    
-    return redirect("dashboard:home")
+        print(f"Erreur MQTT : {e}")
 
-      
+    return redirect("dashboard:home")
