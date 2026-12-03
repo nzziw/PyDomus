@@ -543,3 +543,30 @@ button:hover {
     padding: 40px 0;
     color: var(--text-muted);
 }
+
+
+/* ---------- Switches ---------- */
+
+.switch {
+    min-width: 240px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.switch h2 {
+    margin: 0 0 16px;
+    font-size: 1.1rem;
+}
+
+.switch p {
+    margin: 4px 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.switch .normal {
+    color: var(--validated);
+}
