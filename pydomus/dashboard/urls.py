@@ -10,4 +10,6 @@ urlpatterns = [
     path("alert/<int:pk>/delete/", views.alert_delete_view, name="alert_delete"),
     path("profil/", views.profil_view, name="profil"),
     path("chart/", views.chart_view, name="chart"),
+    path("switch/<int:device_id>/", views.control_switch, name="control_switch"), #addurl that the switch (toggle) on dashboard calls 
+
 ]
