@@ -68,6 +68,7 @@ Renseignez ensuite le fichier `.env` :
 | `DJANGO_ALLOWED_HOSTS` | IP et/ou noms de domaine utilisés pour accéder à l'application, séparés par des virgules |
 | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Identifiants de la base PostgreSQL (créée automatiquement au premier démarrage) |
 | `POSTGRES_HOST`, `POSTGRES_PORT` | Laisser `db` et `5432` (nom du service dans `docker-compose.yml`) |
+| `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_PASSWORD`, `DJANGO_SUPERUSER_EMAIL`| Identifiants du compte administrateur, créé automatiquement par une migration au premier démarrage (si absentes, aucun compte n'est créé) |
 | `BROKER_IP`, `BROKER_PORT` | Adresse et port du broker MQTT |
 | `BROKER_USERNAME`, `BROKER_PASSWORD` | Identifiants du broker MQTT |
 | `BROKER_TOPIC` | Topic de base de Zigbee2MQTT (ex. `home`, les équipements publiant sur `home/<equipement>`) |
@@ -86,19 +87,19 @@ L'image `ghcr.io/nzziw/pydomus:latest` est téléchargée automatiquement au pre
 | `read_sensor` | Abonnement MQTT : lecture des capteurs et pilotage de la prise |
 | `telegram_bot` | Bot Telegram d'envoi des notifications |
 | `caddy` | Reverse proxy et service des fichiers statiques |
+| `redis` | File de messages (channel layer) : transmet les nouvelles mesures de read_sensor au dashboard en temps réel via WebSocket |
 
 Vérifiez que tous les conteneurs sont démarrés :
 ```bash
 podman compose ps
 ```
 
-### 4. Créer un compte administrateur
-```bash
-podman compose exec django python manage.py createsuperuser
-```
-
-### 5. Accéder à l'application
+### 4. Accéder à l'application
 L'interface est disponible sur `http://<ip-ou-domaine>:8080`.
+
+### 5. Se connecter
+Un compte administrateur est créé automatiquement au premier démarrage, avec les identifiants renseignés dans le `.env` (`DJANGO_SUPERUSER_USERNAME` et `DJANGO_SUPERUSER_PASSWORD`).
+À la première connexion, il suffit d'enregistrer la double authentification (TOTP) en scannant le QR code avec une application d'authentification (Google Authenticator, Microsoft Authenticator, etc.).
 
 ### Mise à jour
 ```bash
