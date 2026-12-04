@@ -23,82 +23,9 @@
             {% endfor %}
         </ul>
     </div>
-    <div class="sensors">
-        {% for item in devices %}
-        {% if item.device.device_type == "sensor" %}
-        <div class="sensor">
-            <h2>{{ item.device.name }}</h2>
 
-            {% if item.last_reading %}
-                <div class="gauges">
-                    {% if item.last_reading.temperature is not None %}
-                    <div class="gauge-box">
-                        <div class="gauge gauge-temp" style="--p: {% widthratio item.last_reading.temperature 50 100 %}"></div>
-                        <strong>{{ item.last_reading.temperature|floatformat:1 }} °C</strong>
-                        <p>Température</p>
-                    </div>
-                    {% endif %}
-                    {% if item.last_reading.humidity is not None %}
-                    <div class="gauge-box">
-                        <div class="gauge gauge-hum" style="--p: {{ item.last_reading.humidity|floatformat:0 }}"></div>
-                        <strong>{{ item.last_reading.humidity|floatformat:0 }} %</strong>
-                        <p>Humidité</p>
-                    </div>
-                    {% endif %}
-                </div>
-                {% if item.last_reading.battery is not None %}
-                    <p class="lieu">Batterie : {{ item.last_reading.battery }} %</p>
-                {% endif %}
-                <p class="normal">Mis à jour le {{ item.last_reading.recorded_at|date:"d/m/Y H:i" }}</p>
-            {% else %}
-                <p class="normal">Aucune mesure reçue</p>
-            {% endif %}
-        </div>
-        {% else %}
-              <div class="sensor switch">
-            <h2>{{ item.device.name }}</h2>
-
-            <form method="POST" action="{% url 'dashboard:control_switch' item.device.id %}" class="switch-form">
-                {% csrf_token %}
-                {% if item.last_reading.state == "ON" %}
-                <button type="submit" class="power-button on" title="Éteindre" aria-label="Éteindre">
-                {% else %}
-                <button type="submit" class="power-button" title="Allumer" aria-label="Allumer">
-                {% endif %}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                        <path d="M12 2v10"/>
-                        <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
-                    </svg>
-                </button>
-            </form>
-
-            {% if item.last_reading.state == "ON" %}
-                <p class="switch-state on">Allumée</p>
-            {% else %}
-                <p class="switch-state">Éteinte</p>
-            {% endif %}
-
-            {% if item.last_reading %}
-                {% if item.last_reading.power is not None or item.last_reading.voltage is not None %}
-                <p>
-                    {% if item.last_reading.power is not None %}Puissance : {{ item.last_reading.power|floatformat:0 }} W{% endif %}
-                    {% if item.last_reading.power is not None and item.last_reading.voltage is not None %} · {% endif %}
-                    {% if item.last_reading.voltage is not None %}Tension : {{ item.last_reading.voltage|floatformat:0 }} V{% endif %}
-                </p>
-                {% endif %}
-                {% if item.last_reading.consumption is not None %}
-                    <p>Consommation : {{ item.last_reading.consumption }}</p>
-                {% endif %}
-                <p class="normal">Mis à jour le {{ item.last_reading.recorded_at|date:"d/m/Y H:i" }}</p>
-            {% else %}
-                <p class="normal">Aucune mesure reçue</p>
-            {% endif %}
-        </div>
-        
-        </div>
-        {% endif %}
-        {% empty %}
-            <p>Aucun appareil enregistré.</p>
-        {% endfor %}
+    <div hx-ext="ws" ws-connect="/ws/sensors/"
+         hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+        {% include "dashboard/_sensors.html" %}
     </div>
 {% endblock %}
