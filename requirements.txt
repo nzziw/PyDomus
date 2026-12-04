@@ -18,3 +18,4 @@ urllib3==2.8.0
 plotly>=6,<7
 channels[daphne]>=4,<5
 channels-redis>=4,<5
+django-extensions>=3,<5
