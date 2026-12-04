@@ -41,6 +41,24 @@ Les grandeurs supervisées sont la **température**, le **taux d'humidité**, le
 * 1 adaptateur (dongle) Zigbee compatible Zigbee2MQTT
 * 1 VM (avec containers Zigbee2MQTT and MQTT)
 
+## Modèle de données
+
+![Graphe des modèles](docs/models.png)
+
+Le projet est découpé en deux applications Django :
+
+* **account** : le modèle utilisateur personnalisé `Account` (hérité de `AbstractUser`) et `TelegramAccount`, qui lie un utilisateur à son compte Telegram.
+* **dashboard** : les appareils (`Device`), leurs mesures (`SensorReading` pour les capteurs, `SwitchReading` pour les prises), les alertes des utilisateurs (`SensorAlert`) et l'état des services (`ServiceStatus`).
+
+Les champs en gris sont facultatifs, ceux en gras sont les clés primaires et les relations, ceux en italique sont hérités de Django.
+
+Le graphe est généré avec `graph_models` (django-extensions). Pour le mettre à jour après une modification des modèles :
+
+```bash
+podman exec pydomus-django python manage.py graph_models account dashboard -g > models.dot
+dot -Tpng models.dot -o docs/models.png
+```
+
 ## Installation depuis les sources
 
 ### Prérequis
