@@ -4,6 +4,7 @@ from datetime import timedelta
 import plotly.graph_objects as go
 from account.models import TelegramAccount
 from django.conf import settings
+from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django_otp.decorators import otp_required
@@ -11,7 +12,6 @@ from paho.mqtt import publish as mqtt_publish
 
 from .forms import SensorAlertForm
 from .models import Device, SensorReading
-from .services import get_devices
 
 # Constants authorized for the graph view
 PERIODS = {1: "1 heure", 24: "24 heures", 168: "7 jours", 720: "30 jours"}
@@ -234,4 +234,7 @@ def control_switch(request, device_id):
     except Exception as e:
         print(f"Erreur MQTT : {e}")
 
+    # HTMX request: nothing to display, the WebSocket will refresh the card
+    if request.headers.get("HX-Request"):
+        return HttpResponse(status=204)
     return redirect("dashboard:home")
