@@ -132,3 +132,23 @@ podman compose up -d
 ```bash
 podman compose logs -f django read_sensor telegram_bot
 ```
+
+## Répartition des fonctionnalités
+
+| Feature | Personne(s) | En quoi ça consiste |
+| --- | --- | --- |
+| Initialisation du projet | Corentin (nzziw), Maxime (semestersmighter), Chirine (chirineprjct) | Création du projet Django, du README et de la liste des dépendances |
+| Base de données PostgreSQL | Corentin (nzziw) | Base PostgreSQL dans un conteneur, reliée à Django |
+| Conteneurisation (Docker, Caddy) | Maxime (semestersmighter), Chirine (chirineprjct), Corentin (nzziw) | Image Docker de l'application, Caddy en reverse proxy, tous les services lancés par Docker Compose |
+| Comptes utilisateurs | Corentin (nzziw), Maxime (semestersmighter) | Inscription et connexion des utilisateurs |
+| Double authentification (TOTP) | Corentin (nzziw), Chirine (chirineprjct) | Code à 6 chiffres d'une appli d'authentification, QR code à la première connexion, codes de secours |
+| Tableau de bord et interface | Maxime (semestersmighter) | Mise en page, barre de navigation et affichage des capteurs avec jauges |
+| Collecte des capteurs (MQTT) | Corentin (nzziw), Maxime (semestersmighter) | Réception des mesures Zigbee par MQTT et enregistrement en base |
+| Alertes et bot Telegram | Corentin (nzziw), Maxime (semestersmighter) | Seuils choisis par l'utilisateur et message Telegram quand un seuil est franchi |
+| Intégration continue (GitHub Actions) | Corentin (nzziw), Maxime (semestersmighter) | Construction et publication automatiques de l'image Docker |
+| Prise connectée | Chirine (chirineprjct), Corentin (nzziw), Maxime (semestersmighter) | État de la prise sur le tableau de bord et bouton marche/arrêt |
+| Documentation | Corentin (nzziw), Maxime (semestersmighter) | README : installation, matériel, accès admin, schéma du modèle de données |
+| Compte administrateur par défaut | Corentin (nzziw) | Compte admin créé automatiquement au premier lancement |
+| Graphiques de l'historique | Corentin (nzziw) | Courbes des mesures sur une période choisie, avec Plotly |
+| Temps réel (Channels, Redis, HTMX) | Corentin (nzziw) | Tableau de bord mis à jour sans recharger la page, par WebSocket |
+| Déploiement sécurisé (HTTPS) | Maxime (semestersmighter) | Accès au site en HTTPS grâce à Caddy |
