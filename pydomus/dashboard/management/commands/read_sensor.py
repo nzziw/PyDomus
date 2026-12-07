@@ -130,9 +130,6 @@ def on_message(client, userdata, msg):
 
     if created:
         print(f"Nouvel appareil créé : {device}")
-
-        # end
-    # add fonction: separate sensor reading and switch reading depending on what data are collected
     if device_type == Device.DeviceType.SENSOR:  # for the radong creation
         reading = SensorReading.objects.create(
             device=device,
