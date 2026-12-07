@@ -61,7 +61,6 @@ OTP_TOTP_ISSUER = "PyDomus"
 
 INSTALLED_APPS = [
     "daphne",  # ASGI server for Django Channels
-    "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
