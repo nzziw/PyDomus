@@ -84,6 +84,7 @@ Renseignez ensuite le fichier `.env` :
 | `DJANGO_SECRET_KEY` | Clé secrète Django, à générer avec `python3 -c "import secrets; print(secrets.token_urlsafe(50))"` |
 | `DJANGO_DEBUG` | `True` uniquement en développement, `False` sinon |
 | `DJANGO_ALLOWED_HOSTS` | IP et/ou noms de domaine utilisés pour accéder à l'application, séparés par des virgules |
+| `CADDY_HOSTS` | Les mêmes adresses (avec `localhost`), séparées par des **espaces** : Caddy génère un certificat HTTPS pour chacune |
 | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Identifiants de la base PostgreSQL (créée automatiquement au premier démarrage) |
 | `POSTGRES_HOST`, `POSTGRES_PORT` | Laisser `db` et `5432` (nom du service dans `docker-compose.yml`) |
 | `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_PASSWORD`, `DJANGO_SUPERUSER_EMAIL`| Identifiants du compte administrateur, créé automatiquement par une migration au premier démarrage (si absentes, aucun compte n'est créé) |
@@ -113,7 +114,9 @@ podman compose ps
 ```
 
 ### 4. Accéder à l'application
-L'interface est disponible sur `http://<ip-ou-domaine>:8080`.
+L'interface est disponible sur `https://<ip-ou-domaine>:8080`.
+
+Le certificat est signé par Caddy lui-même : le navigateur affiche un avertissement à la première visite, il suffit de l'accepter.
 
 ### 5. Se connecter
 Un compte administrateur est créé automatiquement au premier démarrage, avec les identifiants renseignés dans le `.env` (`DJANGO_SUPERUSER_USERNAME` et `DJANGO_SUPERUSER_PASSWORD`).

@@ -1,6 +1,13 @@
-:80 {
+{
+    https_port 8080
+    auto_https disable_redirects
+}
+
+{$CADDY_HOSTS} {
+    tls internal
+
     handle_path /static/* {
-        root * /static 
+        root * /static
         file_server
     }
     handle {
