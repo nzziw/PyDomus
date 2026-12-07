@@ -45,6 +45,12 @@ DEBUG = os.environ.get("DJANGO_DEBUG") == "True"
 # localhost is needed by the container healthcheck
 ALLOWED_HOSTS = ["localhost"] + os.environ["DJANGO_ALLOWED_HOSTS"].split(",")
 
+# HTTPS is handled by Caddy: trust its X-Forwarded-Proto header
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+# Only send session and CSRF cookies over HTTPS
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+
 # Auth user model
 AUTH_USER_MODEL = "account.Account"
 

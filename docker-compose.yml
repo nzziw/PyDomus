@@ -90,7 +90,9 @@ services:
     container_name: pydomus-caddy
     restart: unless-stopped
     ports:
-      - "8080:80"
+      - "8080:8080"   # HTTPS
+    environment:
+      CADDY_HOSTS: ${CADDY_HOSTS:-localhost}
     volumes:
       - ./caddy/conf:/etc/caddy
       - caddy_data:/data
