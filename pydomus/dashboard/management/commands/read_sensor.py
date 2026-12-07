@@ -1,8 +1,13 @@
 import json
 
 import paho.mqtt.client as mqtt
-from dashboard.models import Device, SensorAlert, SensorReading, ServiceStatus, SwitchReading
-from dashboard.models import Device, SensorAlert, SensorReading, ServiceStatus
+from dashboard.models import (
+    Device,
+    SensorAlert,
+    SensorReading,
+    ServiceStatus,
+    SwitchReading,
+)
 from dashboard.services import notify_dashboard
 from dashboard.tasks import notify
 from django.conf import settings
@@ -20,11 +25,13 @@ def check_alerts(reading):
 
     for alert in alerts:
         if alert.metric == "temperature":
-            value = reading.temperature  # If the alert is for temperature, get the temperature value from the reading
+            value = reading.temperature
+        elif alert.metric == "humidity":
+            value = reading.humidity
+        elif alert.metric == "battery":
+            value = reading.battery
         else:
-            value = (
-                reading.humidity
-            )  # If the alert is for humidity, get the humidity value from the reading
+            continue
 
         if value is None:
             continue
@@ -124,10 +131,9 @@ def on_message(client, userdata, msg):
     if created:
         print(f"Nouvel appareil créé : {device}")
 
-        #end 
-#add fonction: separate sensor reading and switch reading depending on what data are collected 
-    if device_type == Device.DeviceType.SENSOR: #for the radong creation
-
+        # end
+    # add fonction: separate sensor reading and switch reading depending on what data are collected
+    if device_type == Device.DeviceType.SENSOR:  # for the radong creation
         reading = SensorReading.objects.create(
             device=device,
             temperature=data.get("temperature"),
@@ -137,12 +143,10 @@ def on_message(client, userdata, msg):
 
         print(f"Nouvelle lecture capteur enregistrée pour {device}: {data}")
 
-
         # Check if any alerts are triggered by this new reading
         check_alerts(reading)
 
-    elif device_type == Device.DeviceType.SWITCH: #for the switch creation
-
+    elif device_type == Device.DeviceType.SWITCH:  # for the switch creation
         SwitchReading.objects.create(
             device=device,
             state=data.get("state"),
@@ -152,8 +156,6 @@ def on_message(client, userdata, msg):
         )
 
         print(f"Nouvel état de la prise enregistré pour {device}: {data}")
-
-
 
     # Push the updated cards to every open dashboard (WebSocket, via Redis)
     try:
